@@ -165,7 +165,7 @@ async fn queries_are_collected(app: Application) {
         .find(|statement| statement["sql"].to_string().contains("AS id"))
         .expect("the handler's query");
     assert!(statement.to_string().contains("package.rs:"));
-    assert!(statement.to_string().contains("<i64>"));
+    assert!(statement.to_string().contains("<&i64>"));
     assert!(data["time"]["measures"].to_string().contains("AS id"));
 }
 
